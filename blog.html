@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | DizcoTv</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Dizco<span class="text-gradient">Tv</span></a>
+            <div class="mobile-toggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Service</a></li>
+                <li><a href="vpn.html" class="nav-link">VPN App</a></li>
+                <li><a href="rebrand.html" class="nav-link">App Rebrand</a></li>
+                <li><a href="app-development.html" class="nav-link">App Development</a></li>
+                <li><a href="reseller-panel.html" class="nav-link">Reseller Panel</a></li>
+                <li><a href="subscription.html" class="nav-link">Subscription</a></li>
+                <li class="theme-toggle">
+                    <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-sun" id="themeIcon"></i>
+                    </button>
+                </li>
+                <li class="lang-selector">
+                    <button class="lang-btn" id="langBtn">
+                        <i class="fas fa-globe"></i>
+                        <span>English</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i>
+                    </button>
+                    <div class="lang-dropdown" id="langDropdown">
+                        <div class="lang-option" data-lang="en">English</div>
+                        <div class="lang-option" data-lang="es">Spanish</div>
+                        <div class="lang-option" data-lang="fr">French</div>
+                        <div class="lang-option" data-lang="it">Italian</div>
+                        <div class="lang-option" data-lang="pt">Portuguese</div>
+                        <div class="lang-option" data-lang="ar">Arabic</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+
+    <!-- Blog Grid -->
+    <section class="section-padding subpage-top" style="padding-top: 0;">
+        <div class="container">
+            <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+
+                <!-- Article 1 -->
+                <div class="service-card" style="padding: 0; overflow: hidden;">
+                    <div
+                        style="height: 200px; background: var(--bg-card); display: flex; align-items: center; justify-content: center; background-image: linear-gradient(45deg, var(--primary), var(--secondary));">
+                        <i class="fas fa-mobile-alt" style="font-size: 3rem; color: rgba(255,255,255,0.5);"></i>
+                    </div>
+                    <div style="padding: 30px;">
+                        <span style="font-size: 0.8rem; color: var(--primary); font-weight: 600;">APP DEVELOPMENT</span>
+                        <h3 style="margin: 10px 0; font-size: 1.3rem;">Native vs. Cross-Platform: What to Choose in
+                            2025?</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Exploring the pros
+                            and cons of Swift/Kotlin vs React Native for your next big project.</p>
+                        <a href="#" style="color: var(--primary); font-weight: 600;">Read More <i
+                                class="fas fa-arrow-right" style="font-size: 0.8rem;"></i></a>
+                    </div>
+                </div>
+
+                <!-- Article 2 -->
+                <div class="service-card" style="padding: 0; overflow: hidden;">
+                    <div
+                        style="height: 200px; background: var(--bg-card); display: flex; align-items: center; justify-content: center; background-image: linear-gradient(45deg, var(--secondary), var(--accent));">
+                        <i class="fas fa-lock" style="font-size: 3rem; color: rgba(255,255,255,0.5);"></i>
+                    </div>
+                    <div style="padding: 30px;">
+                        <span style="font-size: 0.8rem; color: var(--primary); font-weight: 600;">CYBERSECURITY</span>
+                        <h3 style="margin: 10px 0; font-size: 1.3rem;">Why Your Business Needs Corporate VPN</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Protecting
+                            sensitive data in an era of remote work and increasing cyber threats.</p>
+                        <a href="#" style="color: var(--primary); font-weight: 600;">Read More <i
+                                class="fas fa-arrow-right" style="font-size: 0.8rem;"></i></a>
+                    </div>
+                </div>
+
+                <!-- Article 3 -->
+                <div class="service-card" style="padding: 0; overflow: hidden;">
+                    <div
+                        style="height: 200px; background: var(--bg-card); display: flex; align-items: center; justify-content: center; background-image: linear-gradient(45deg, #10b981, var(--primary));">
+                        <i class="fas fa-paint-brush" style="font-size: 3rem; color: rgba(255,255,255,0.5);"></i>
+                    </div>
+                    <div style="padding: 30px;">
+                        <span style="font-size: 0.8rem; color: var(--primary); font-weight: 600;">BRANDING</span>
+                        <h3 style="margin: 10px 0; font-size: 1.3rem;">The Art of the App Rebrand</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">How a visual
+                            refresh can boost your download numbers and user retention.</p>
+                        <a href="#" style="color: var(--primary); font-weight: 600;">Read More <i
+                                class="fas fa-arrow-right" style="font-size: 0.8rem;"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Copy -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo">Dizco<span class="text-gradient">Tv</span></a>
+                    <p style="color: var(--text-muted); margin-top: 20px;">Enterprise digital solutions trusted by
+                        Fortune 500 companies worldwide.</p>
+                    <div style="margin-top: 20px; display: flex; gap: 10px;">
+                        <i class="fas fa-shield-alt" style="color: var(--primary);"></i>
+                        <i class="fas fa-award" style="color: var(--secondary);"></i>
+                        <i class="fas fa-certificate" style="color: var(--accent);"></i>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="app-development.html">App Development</a></li>
+                        <li><a href="rebrand.html">Rebranding</a></li>
+                        <li><a href="vpn.html">VPN Services</a></li>
+                        <li><a href="reseller-panel.html">Partner Program</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://t.me/+mQYF7ZY-6wM2Yjk0" target="_blank"><i class="fab fa-telegram"></i>
+                                Telegram</a>
+                        </li>
+                        <li><a href="https://wa.me/6281216833353" target="_blank"><i class="fab fa-whatsapp"></i>
+                                WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright" <div class="copyright">&copy; 2025 DizcoTv. All rights reserved.</div>
+        </div>
+    </footer>
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Development | DizcoTv</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .realistic-icon-container {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            border-radius: 20px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3),
+                inset 0 4px 4px rgba(255, 255, 255, 0.2),
+                inset 0 -4px 4px rgba(0, 0, 0, 0.2);
+            transform: perspective(1000px) rotateX(10deg);
+            transition: all 0.4s ease;
+        }
+
+        .realistic-icon-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, transparent 40%, rgba(255, 255, 255, 0.1) 100%);
+            border-radius: 20px;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .service-card:hover .realistic-icon-container {
+            transform: perspective(1000px) rotateX(0deg) translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4),
+                inset 0 4px 4px rgba(255, 255, 255, 0.3);
+        }
+
+        .realistic-icon-container i {
+            font-size: 2.5rem;
+            color: white;
+            z-index: 2;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        .glass-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1;
+        }
+
+        .service-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .service-card p {
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 1100px) {
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .services-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        /* Hyper-Realistic Portfolio Enhancements */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+            border-radius: 40px;
+            padding: 50px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+            transform: rotate(45deg);
+            transition: all 0.8s ease;
+            pointer-events: none;
+        }
+
+        .project-card:hover::after {
+            left: 100%;
+            top: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+        }
+
+        /* 3D Realistic Phone Frame */
+        .phone-mockup {
+            width: 160px;
+            height: 320px;
+            background: #000;
+            border-radius: 35px;
+            border: 6px solid #1a1a1a;
+            position: relative;
+            box-shadow: 25px 25px 50px rgba(0, 0, 0, 0.7), -5px -5px 15px rgba(255, 255, 255, 0.05);
+            margin-bottom: 35px;
+            overflow: hidden;
+            transform: rotateY(-20deg) rotateX(10deg);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .project-card:hover .phone-mockup {
+            transform: rotateY(0deg) rotateX(0deg) scale(1.1);
+        }
+
+        /* Glass Reflection Overlay */
+        .phone-mockup::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 50%, rgba(255, 255, 255, 0.1) 100%);
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        /* Realistic Status Bar */
+        .status-bar {
+            height: 24px;
+            padding: 0 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.6rem;
+            color: white;
+            position: absolute;
+            top: 8px;
+            left: 0;
+            width: 100%;
+            z-index: 20;
+            font-weight: 600;
+        }
+
+        .status-icons {
+            display: flex;
+            gap: 4px;
+        }
+
+        /* Realistic Navigation Bar */
+        .nav-bar {
+            height: 40px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 20;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-bar i {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            transition: color 0.3s;
+        }
+
+        .project-card:hover .nav-bar i {
+            color: var(--primary);
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #030712;
+            overflow: hidden;
+            position: relative;
+            padding-top: 35px;
+            /* Space for status bar */
+        }
+
+        /* "Living" Content Simulation - Realistic Items */
+        .screen-content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 10px;
+            animation: scrollRealistic 20s linear infinite;
+        }
+
+        @keyframes scrollRealistic {
+            0% {
+                transform: translateY(0);
+            }
+
+            45% {
+                transform: translateY(-70%);
+            }
+
+            55% {
+                transform: translateY(-70%);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        .ui-element {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ui-banner {
+            height: 90px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .ui-row {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 10px;
+        }
+
+        .ui-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+        }
+
+        .ui-text-sm {
+            height: 6px;
+            width: 60%;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+        }
+
+        .ui-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .ui-card-sm {
+            height: 60px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+        }
+
+        /* Web Frame Realistic */
+        .web-mockup {
+            width: 280px;
+            height: 180px;
+            background: #111;
+            border-radius: 12px 12px 0 0;
+            border: 4px solid #222;
+            margin-bottom: 35px;
+            position: relative;
+            transform: rotateX(25deg);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .project-card:hover .web-mockup {
+            transform: rotateX(0deg) scale(1.1);
+        }
+
+        .web-header {
+            height: 24px;
+            background: #222;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .web-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .dot-red {
+            background: #ff5f56;
+        }
+
+        .dot-yellow {
+            background: #ffbd2e;
+        }
+
+        .dot-green {
+            background: #27c93f;
+        }
+
+        .web-address {
+            height: 12px;
+            width: 120px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            margin-left: 10px;
+        }
+
+        /* Tech Badges */
+        .tech-stack {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .tech-badge {
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .tech-badge:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Dizco<span class="text-gradient">Tv</span></a>
+            <div class="mobile-toggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Service</a></li>
+                <li><a href="vpn.html" class="nav-link">VPN App</a></li>
+                <li><a href="rebrand.html" class="nav-link">App Rebrand</a></li>
+                <li><a href="app-development.html" class="nav-link active">App Development</a></li>
+                <li><a href="reseller-panel.html" class="nav-link">Reseller Panel</a></li>
+                <li><a href="subscription.html" class="nav-link">Subscription</a></li>
+                <li class="theme-toggle">
+                    <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-sun" id="themeIcon"></i>
+                    </button>
+                </li>
+                <li class="lang-selector">
+                    <button class="lang-btn" id="langBtn">
+                        <i class="fas fa-globe"></i>
+                        <span>English</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i>
+                    </button>
+                    <div class="lang-dropdown" id="langDropdown">
+                        <div class="lang-option" data-lang="en">English</div>
+                        <div class="lang-option" data-lang="es">Spanish</div>
+                        <div class="lang-option" data-lang="fr">French</div>
+                        <div class="lang-option" data-lang="it">Italian</div>
+                        <div class="lang-option" data-lang="pt">Portuguese</div>
+                        <div class="lang-option" data-lang="ar">Arabic</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Development Services -->
+    <section class="section-padding subpage-top">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: 50px;">What We <span class="text-gradient">Build</span></h2>
+            <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <!-- iOS Development -->
+                <div class="service-card glass-card">
+                    <div class="realistic-icon-container"
+                        style="background: linear-gradient(135deg, #7dd3fc, #0ea5e9);">
+                        <div class="glass-overlay"></div>
+                        <i class="fab fa-apple"></i>
+                    </div>
+                    <h3>iOS Development</h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Native Swift apps with high-end
+                        performance.</p>
+                </div>
+
+                <!-- Android Development -->
+                <div class="service-card glass-card">
+                    <div class="realistic-icon-container"
+                        style="background: linear-gradient(135deg, #4ade80, #16a34a);">
+                        <div class="glass-overlay"></div>
+                        <i class="fab fa-android"></i>
+                    </div>
+                    <h3>Android Development</h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Robust Kotlin apps for global scalability.
+                    </p>
+                </div>
+
+                <!-- React Native -->
+                <div class="service-card glass-card">
+                    <div class="realistic-icon-container"
+                        style="background: linear-gradient(135deg, #61DAFB, #0284c7);">
+                        <div class="glass-overlay"></div>
+                        <i class="fab fa-react"></i>
+                    </div>
+                    <h3>React Native</h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">High-quality cross-platform solutions.</p>
+                </div>
+
+                <!-- Backend -->
+                <div class="service-card glass-card">
+                    <div class="realistic-icon-container"
+                        style="background: linear-gradient(135deg, #a855f7, #6b21a8);">
+                        <div class="glass-overlay"></div>
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>Backend & APIs</h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Secure and powerful cloud architecture.</p>
+                </div>
+
+                <!-- Admin Dashboards -->
+                <div class="service-card glass-card">
+                    <div class="realistic-icon-container"
+                        style="background: linear-gradient(135deg, #22d3ee, #0891b2);">
+                        <div class="glass-overlay"></div>
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Admin Panels</h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Custom data control centers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workflow Section -->
+    <section class="section-padding" style="background: var(--gradient-dark);">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: 60px;">Development <span class="text-gradient">Workflow</span>
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 40px;">
+                <div style="text-align: center;">
+                    <div
+                        style="width: 80px; height: 80px; background: rgba(14, 165, 233, 0.1); border: 1px solid var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-weight: 800; font-size: 1.8rem; color: var(--primary);">
+                        1</div>
+                    <h4>Consultation</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Deep dive into your business goals and user
+                        needs.</p>
+                </div>
+                <div style="text-align: center;">
+                    <div
+                        style="width: 80px; height: 80px; background: rgba(168, 85, 247, 0.1); border: 1px solid var(--secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-weight: 800; font-size: 1.8rem; color: var(--secondary);">
+                        2</div>
+                    <h4>Wireframing</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Mapping out the user flow and architectural
+                        structure.</p>
+                </div>
+                <div style="text-align: center;">
+                    <div
+                        style="width: 80px; height: 80px; background: rgba(34, 211, 238, 0.1); border: 1px solid var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-weight: 800; font-size: 1.8rem; color: var(--accent);">
+                        3</div>
+                    <h4>UI/UX Design</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Crafting stunning, intuitive visual
+                        interfaces.</p>
+                </div>
+                <div style="text-align: center;">
+                    <div
+                        style="width: 80px; height: 80px; background: rgba(244, 114, 182, 0.1); border: 1px solid var(--rose); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-weight: 800; font-size: 1.8rem; color: var(--rose);">
+                        4</div>
+                    <h4>Development</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Writing clean, scalable code with the latest
+                        tech.</p>
+                </div>
+                <div style="text-align: center;">
+                    <div
+                        style="width: 80px; height: 80px; background: rgba(251, 146, 60, 0.1); border: 1px solid var(--coral); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-weight: 800; font-size: 1.8rem; color: var(--coral);">
+                        5</div>
+                    <h4>Testing</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Rigorous QA to ensure a bug-free experience.
+                    </p>
+                </div>
+                <div style="text-align: center;">
+                    <div
+                        style="width: 80px; height: 80px; background: rgba(52, 211, 153, 0.1); border: 1px solid var(--emerald); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-weight: 800; font-size: 1.8rem; color: var(--emerald);">
+                        6</div>
+                    <h4>Deployment</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Launching your app and starting the growth
+                        phase.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="projects" class="section-padding">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: 80px;">High-Fidelity <span class="text-gradient">Portfolio
+                    Showcase</span></h2>
+            <div class="portfolio-grid">
+
+                <!-- Project 1: NexStream -->
+                <div class="project-card">
+                    <div class="phone-mockup">
+                        <div class="status-bar">
+                            <span>9:41</span>
+                            <div class="status-icons">
+                                <i class="fas fa-signal"></i>
+                                <i class="fas fa-wifi"></i>
+                                <i class="fas fa-battery-full"></i>
+                            </div>
+                        </div>
+                        <div class="phone-screen">
+                            <div class="screen-content">
+                                <div class="ui-element ui-banner"
+                                    style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1593784991095-a205039475fe?auto=format&fit=crop&w=300&q=80');">
+                                </div>
+                                <div class="ui-element ui-row">
+                                    <div class="ui-avatar"></div>
+                                    <div class="ui-text-sm"></div>
+                                </div>
+                                <div class="ui-grid">
+                                    <div class="ui-element ui-card-sm"></div>
+                                    <div class="ui-element ui-card-sm"></div>
+                                </div>
+                                <div class="ui-element ui-banner"
+                                    style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=300&q=80');">
+                                </div>
+                                <div class="ui-element ui-row">
+                                    <div class="ui-avatar" style="background:var(--gradient-secondary)"></div>
+                                    <div class="ui-text-sm"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="nav-bar">
+                            <i class="fas fa-home"></i>
+                            <i class="fas fa-search"></i>
+                            <i class="fas fa-heart"></i>
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <h4 style="font-size: 1.5rem; margin-bottom: 12px; font-weight: 700;">NexStream Pro</h4>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; text-align: center; max-width: 250px;">A
+                        cinematic 4K streaming experience with seamless VOD and Live TV playback.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Swift UI</span>
+                        <span class="tech-badge">ExoPlayer</span>
+                        <span class="tech-badge">WebRTC</span>
+                    </div>
+                </div>
+
+                <!-- Project 2: ShopSmart -->
+                <div class="project-card">
+                    <div class="phone-mockup" style="transform: rotateX(10deg) rotateY(20deg);">
+                        <div class="status-bar">
+                            <span>12:00</span>
+                            <div class="status-icons">
+                                <i class="fas fa-signal"></i>
+                                <i class="fas fa-wifi"></i>
+                                <i class="fas fa-battery-half"></i>
+                            </div>
+                        </div>
+                        <div class="phone-screen" style="background: #fff; padding-top: 40px;">
+                            <div class="screen-content" style="animation-duration: 25s;">
+                                <div class="ui-element ui-banner"
+                                    style="height: 120px; border-radius: 0; background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=300&q=80');">
+                                </div>
+                                <div class="ui-element ui-row" style="background:#f9f9f9; border-color:#eee;">
+                                    <div class="ui-text-sm" style="background:#ddd;"></div>
+                                </div>
+                                <div class="ui-grid">
+                                    <div class="ui-element ui-card-sm" style="background:#f5f5f5; border-color:#eee;">
+                                    </div>
+                                    <div class="ui-element ui-card-sm" style="background:#f5f5f5; border-color:#eee;">
+                                    </div>
+                                </div>
+                                <div class="ui-element ui-banner"
+                                    style="background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80');">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="nav-bar" style="background: #fff; border-top: 1px solid #eee;">
+                            <i class="fas fa-shopping-cart" style="color: #333;"></i>
+                            <i class="fas fa-tag" style="color: #333;"></i>
+                            <i class="fas fa-user-circle" style="color: #333;"></i>
+                        </div>
+                    </div>
+                    <h4 style="font-size: 1.5rem; margin-bottom: 12px; font-weight: 700;">ShopSmart AI</h4>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; text-align: center; max-width: 250px;">
+                        AI-driven e-commerce platform with personalized shopping and instant search.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">React Native</span>
+                        <span class="tech-badge">Node.js</span>
+                        <span class="tech-badge">TensorFlow</span>
+                    </div>
+                </div>
+
+                <!-- Project 3: DataPulse -->
+                <div class="project-card">
+                    <div class="web-mockup">
+                        <div class="web-header">
+                            <div class="web-dot dot-red"></div>
+                            <div class="web-dot dot-yellow"></div>
+                            <div class="web-dot dot-green"></div>
+                            <div class="web-address"></div>
+                        </div>
+                        <div class="phone-screen">
+                            <div class="screen-content" style="animation-duration: 30s;">
+                                <div class="ui-element ui-row" style="height: 20px; width: 40%;">
+                                    <div class="ui-text-sm"></div>
+                                </div>
+                                <div class="ui-grid">
+                                    <div class="ui-element ui-card-sm"
+                                        style="height: 100px; background: rgba(14,165,233,0.1);"></div>
+                                    <div class="ui-element ui-card-sm"
+                                        style="height: 100px; background: rgba(168,85,247,0.1);"></div>
+                                </div>
+                                <div class="ui-element"
+                                    style="height: 120px; background: rgba(255,255,255,0.02); display:flex; align-items:flex-end; padding:10px; gap:4px;">
+                                    <div
+                                        style="flex:1; height:40%; background:var(--primary); opacity:0.5; border-radius:2px;">
+                                    </div>
+                                    <div
+                                        style="flex:1; height:70%; background:var(--primary); opacity:0.8; border-radius:2px;">
+                                    </div>
+                                    <div
+                                        style="flex:1; height:30%; background:var(--primary); opacity:0.4; border-radius:2px;">
+                                    </div>
+                                    <div style="flex:1; height:90%; background:var(--primary); border-radius:2px;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h4 style="font-size: 1.5rem; margin-bottom: 12px; font-weight: 700;">DataPulse CRM</h4>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; text-align: center; max-width: 250px;">
+                        Real-time enterprise analytics and customer relationship management suite.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Vue.js</span>
+                        <span class="tech-badge">GraphQL</span>
+                        <span class="tech-badge">AWS</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Final CTA Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="glass-card"
+                style="text-align: center; padding: 60px 40px; border: 1px solid rgba(168, 85, 247, 0.3);">
+                <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Ready to <span class="text-gradient">Launch Your
+                        App?</span></h2>
+                <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 40px; font-size: 1.1rem;">Join
+                    dozens of successful founders who built their digital future with DizcoTv. Let's discuss your
+                    roadmap
+                    today.</p>
+                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                    <a href="https://t.me/+mQYF7ZY-6wM2Yjk0" target="_blank" class="btn btn-primary">
+                        <i class="fab fa-telegram"></i> Message on Telegram
+                    </a>
+                    <a href="https://wa.me/6281216833353" target="_blank" class="btn btn-outline">
+                        <i class="fab fa-whatsapp"></i> WhatsApp Enquiry
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo">Dizco<span class="text-gradient">Tv</span></a>
+                    <p style="color: var(--text-muted); margin-top: 20px;">Enterprise digital solutions trusted by
+                        Fortune 500 companies worldwide.</p>
+                    <div style="margin-top: 20px; display: flex; gap: 10px;">
+                        <i class="fas fa-shield-alt" style="color: var(--primary);"></i>
+                        <i class="fas fa-award" style="color: var(--secondary);"></i>
+                        <i class="fas fa-certificate" style="color: var(--accent);"></i>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="app-development.html">App Development</a></li>
+                        <li><a href="rebrand.html">Rebranding</a></li>
+                        <li><a href="vpn.html">VPN Services</a></li>
+                        <li><a href="reseller-panel.html">Partner Program</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://t.me/+mQYF7ZY-6wM2Yjk0" target="_blank"><i class="fab fa-telegram"></i>
+                                Telegram</a>
+                        </li>
+                        <li><a href="https://wa.me/6281216833353" target="_blank"><i class="fab fa-whatsapp"></i>
+                                WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">&copy; 2025 DizcoTv. All rights reserved.</div>
+        </div>
+    </footer>
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

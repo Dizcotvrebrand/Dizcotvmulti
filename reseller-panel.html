@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reseller Panel | DizcoTv</title>
+    <meta name="description"
+        content="Join our reseller program and grow your business with DizcoTv's premium services. Competitive pricing, dedicated support, and powerful tools.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<style>
+    /* High-Fidelity Reseller Panel Enhancements */
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 25px;
+        margin-top: 40px;
+    }
+
+    @media (max-width: 1024px) {
+        .services-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .services-grid {
+            grid-template-columns: 1fr !important;
+        }
+    }
+
+    .realistic-icon-container {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 25px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: white;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: all 0.4s ease;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .glass-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 50%, rgba(255, 255, 255, 0.05) 100%);
+        border-radius: 20px;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .realistic-icon-container::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, transparent 40%, rgba(255, 255, 255, 0.1) 100%);
+        border-radius: 20px;
+        pointer-events: none;
+        z-index: 3;
+    }
+
+    .service-card:hover .realistic-icon-container {
+        transform: perspective(1000px) rotateX(10deg) translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .service-card {
+        text-align: center;
+        padding: 40px 25px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        background: rgba(15, 23, 42, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 24px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .service-card::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+        transform: rotate(45deg);
+        transition: 0.6s;
+        pointer-events: none;
+    }
+
+    .service-card:hover::after {
+        left: 100%;
+    }
+
+    .service-card:hover {
+        transform: translateY(-15px);
+        border-color: var(--primary);
+        background: rgba(15, 23, 42, 0.6);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Pricing Card Style Harmony */
+    .pricing-card {
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.5) 100%);
+        backdrop-filter: blur(20px);
+        padding: 40px 35px;
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .pricing-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--gradient-primary);
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .pricing-card:hover::before {
+        opacity: 1;
+    }
+
+    .pricing-card:hover {
+        transform: translateY(-12px) scale(1.02);
+        box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5), 0 0 50px rgba(168, 85, 247, 0.2);
+        border-color: var(--primary);
+    }
+
+    .price-tag {
+        font-size: 3.5rem;
+        font-weight: 800;
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin: 20px 0;
+        display: block;
+    }
+
+    .plan-features {
+        list-style: none;
+        padding: 0;
+        margin: 30px 0;
+        text-align: left;
+    }
+
+    .plan-features li {
+        padding: 12px 0;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .plan-features li:last-child {
+        border-bottom: none;
+    }
+
+    .plan-features li i {
+        color: var(--emerald);
+        font-size: 1rem;
+    }
+
+    .badge-premium {
+        background: var(--gradient-primary);
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        display: inline-block;
+        margin-bottom: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Dizco<span class="text-gradient">Tv</span></a>
+            <div class="mobile-toggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Service</a></li>
+                <li><a href="vpn.html" class="nav-link">VPN App</a></li>
+                <li><a href="rebrand.html" class="nav-link">App Rebrand</a></li>
+                <li><a href="app-development.html" class="nav-link">App Development</a></li>
+                <li><a href="reseller-panel.html" class="nav-link active">Reseller Panel</a></li>
+                <li><a href="subscription.html" class="nav-link">Subscription</a></li>
+                <li class="theme-toggle">
+                    <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-sun" id="themeIcon"></i>
+                    </button>
+                </li>
+                <li class="lang-selector">
+                    <button class="lang-btn" id="langBtn">
+                        <i class="fas fa-globe"></i>
+                        <span>English</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i>
+                    </button>
+                    <div class="lang-dropdown" id="langDropdown">
+                        <div class="lang-option" data-lang="en">English</div>
+                        <div class="lang-option" data-lang="es">Spanish</div>
+                        <div class="lang-option" data-lang="fr">French</div>
+                        <div class="lang-option" data-lang="it">Italian</div>
+                        <div class="lang-option" data-lang="pt">Portuguese</div>
+                        <div class="lang-option" data-lang="ar">Arabic</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Benefits -->
+    <section class="section-padding subpage-top">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: 50px; font-size: 2.8rem; font-weight: 800;">Strategic Partner
+                <span class="text-gradient">Benefits</span>
+            </h2>
+            <div class="services-grid">
+                <!-- Competitive Pricing -->
+                <div class="service-card">
+                    <div class="realistic-icon-container"
+                        style="background: linear-gradient(135deg, #0ea5e9, #6366f1);">
+                        <div class="glass-overlay"></div>
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3 style="font-size: 1.3rem;">Competitive Pricing</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Premium wholesale margins designed for
+                        maximum scalability.</p>
+                </div>
+
+                <!-- Dedicated Support -->
+                <div class="service-card">
+                    <div class="realistic-icon-container"
+                        style="background: linear-gradient(135deg, #a855f7, #ec4899);">
+                        <div class="glass-overlay"></div>
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 style="font-size: 1.3rem;">Dedicated Support</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">24/7 priority line with specialized
+                        technical account managers.</p>
+                </div>
+
+                <!-- Marketing Materials -->
+                <div class="service-card">
+                    <div class="realistic-icon-container"
+                        style="background: linear-gradient(135deg, #22d3ee, #059669);">
+                        <div class="glass-overlay"></div>
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 style="font-size: 1.3rem;">Marketing Suite</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">White-label assets and professional sales
+                        conversion tools.</p>
+                </div>
+
+                <!-- Powerful Dashboard -->
+                <div class="service-card">
+                    <div class="realistic-icon-container"
+                        style="background: linear-gradient(135deg, #f472b6, #f97316);">
+                        <div class="glass-overlay"></div>
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 style="font-size: 1.3rem;">Smart Dashboard</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Unified control center for client lifecycle
+                        and billing management.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Tiers -->
+    <section class="section-padding" style="background: var(--bg-card); padding: 50px 0;">
+        <style>
+            /* Page-specific overrides for compact cards */
+            .reseller-grid .pricing-card {
+                padding: 20px !important;
+            }
+
+            .reseller-grid .pricing-card ul {
+                margin-bottom: 15px !important;
+            }
+
+            .reseller-grid .pricing-card ul li {
+                padding: 4px 0 !important;
+                font-size: 0.85rem !important;
+            }
+
+            .reseller-grid .pricing-card h3 {
+                font-size: 1.5rem !important;
+            }
+
+            .reseller-grid .pricing-card .price-tag {
+                font-size: 2.2rem !important;
+            }
+        </style>
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: 40px;" data-i18n="title_reseller_packages">Reseller <span
+                    class="text-gradient">Packages</span>
+            </h2>
+            <div class="reseller-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; justify-content: center; max-width: 2200px; margin: 0 auto;">
+
+                <!-- Megaott Reseller Card -->
+                <div class="pricing-card" style="border-color: rgba(244, 63, 94, 0.3);">
+                    <div class="badge-premium"
+                        style="background: linear-gradient(135deg, #f43f5e, #e11d48); font-size: 0.7rem; padding: 4px 12px;"
+                        data-i18n="reseller_tier_mega">
+                        Mega Tier</div>
+                    <h3 style="margin-bottom: 2px;">Megaott</h3>
+                    <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 10px;">Power & performance
+                        starter</p>
+
+                    <div
+                        style="background: rgba(244, 63, 94, 0.1); padding: 10px; border-radius: 10px; margin-bottom: 15px;">
+                        <span class="price-tag"
+                            style="background: linear-gradient(135deg, #f43f5e, #e11d48); -webkit-background-clip: text; background-clip: text; display: block; margin-bottom: 0; line-height: 1;">$175</span>
+                        <span
+                            style="display: block; font-weight: 700; color: #f43f5e; font-size: 1rem; margin-top: 5px;">$35
+                            <span data-i18n="label_price_credit">/ Credit</span></span>
+                    </div>
+
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check-circle" style="color: #f43f5e;"></i> 5 <span
+                                data-i18n="reseller_credits_inc">Credits Included</span></li>
+                        <li><i class="fas fa-check-circle" style="color: #f43f5e;"></i> 5 <span
+                                data-i18n="reseller_year">Year Complete</span></li>
+                        <li><i class="fas fa-star" style="color: var(--gold);"></i> <span
+                                data-i18n="reseller_trial">No-Limit Trial</span> (Till 1 Cr)</li>
+                        <li><i class="fas fa-check-circle" style="color: #f43f5e;"></i> Mega Admin Dash</li>
+                        <li><i class="fas fa-check-circle" style="color: #f43f5e;"></i> Fast Allocation</li>
+                        <li><i class="fas fa-check-circle" style="color: #f43f5e;"></i> All Device Support</li>
+                    </ul>
+
+                    <a href="contact.html?package=megaott" class="btn btn-outline"
+                        style="width: 100%; border-color: #f43f5e; color: #f1f5f9; padding: 10px; font-size: 0.9rem;"
+                        data-i18n="btn_select_panel">Select
+                        Megaott</a>
+                </div>
+
+                <!-- LionOtt Reseller Card -->
+                <div class="pricing-card" style="border-color: rgba(16, 185, 129, 0.3);">
+                    <div class="badge-premium"
+                        style="background: linear-gradient(135deg, #10b981, #059669); font-size: 0.7rem; padding: 4px 12px;"
+                        data-i18n="reseller_tier_best">
+                        Lion Tier</div>
+                    <h3 style="margin-bottom: 2px;">LionOtt</h3>
+                    <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 10px;">Strength & value
+                        combined</p>
+
+                    <div
+                        style="background: rgba(16, 185, 129, 0.1); padding: 10px; border-radius: 10px; margin-bottom: 15px;">
+                        <span class="price-tag"
+                            style="background: linear-gradient(135deg, #10b981, #059669); -webkit-background-clip: text; background-clip: text; display: block; margin-bottom: 0; line-height: 1;">$175</span>
+                        <span
+                            style="display: block; font-weight: 700; color: #10b981; font-size: 1rem; margin-top: 5px;">$35
+                            <span data-i18n="label_price_credit">/ Credit</span></span>
+                    </div>
+
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check-circle" style="color: #10b981;"></i> 5 <span
+                                data-i18n="reseller_credits_inc">Credits Included</span></li>
+                        <li><i class="fas fa-check-circle" style="color: #10b981;"></i> 5 <span
+                                data-i18n="reseller_year">Year Complete</span></li>
+                        <li><i class="fas fa-star" style="color: var(--gold);"></i> <span
+                                data-i18n="reseller_trial">No-Limit Trial</span> (Till 1 Cr)</li>
+                        <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Robust Admin Portal</li>
+                        <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Standard Priority</li>
+                        <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Multi-Platform</li>
+                    </ul>
+
+                    <a href="contact.html?package=lionott" class="btn btn-outline"
+                        style="width: 100%; border-color: #10b981; color: #f1f5f9; padding: 10px; font-size: 0.9rem;"
+                        data-i18n="btn_select_panel">Select
+                        LionOtt</a>
+                </div>
+
+                <!-- B1G Reseller Card -->
+                <div class="pricing-card" style="border-color: rgba(132, 204, 22, 0.3);">
+                    <div class="badge-premium"
+                        style="background: linear-gradient(135deg, #84cc16, #65a30d); font-size: 0.7rem; padding: 4px 12px;"
+                        data-i18n="reseller_tier_popular">
+                        Volume Tier</div>
+                    <h3 style="margin-bottom: 2px;">B1G Panel</h3>
+                    <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 10px;">High volume monthly</p>
+
+                    <div
+                        style="background: rgba(132, 204, 22, 0.1); padding: 10px; border-radius: 10px; margin-bottom: 15px;">
+                        <span class="price-tag"
+                            style="background: linear-gradient(135deg, #84cc16, #65a30d); -webkit-background-clip: text; background-clip: text; display: block; margin-bottom: 0; line-height: 1;">$180</span>
+                        <span
+                            style="display: block; font-weight: 700; color: #84cc16; font-size: 1rem; margin-top: 5px;">$3
+                            <span data-i18n="label_price_credit">/ Credit</span></span>
+                    </div>
+
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check-circle" style="color: #84cc16;"></i> <strong>60 <span
+                                    data-i18n="reseller_credits">Credits</span></strong>
+                            (Monthly)</li>
+                        <li><i class="fas fa-check-circle" style="color: #84cc16;"></i> 5 <span
+                                data-i18n="reseller_year">Year Complete</span></li>
+                        <li><i class="fas fa-star" style="color: var(--gold);"></i> <span
+                                data-i18n="reseller_trial">No-Limit Trial</span> (Till 24)</li>
+                        <li><i class="fas fa-check-circle" style="color: #84cc16;"></i> B1G Dashboard</li>
+                        <li><i class="fas fa-check-circle" style="color: #84cc16;"></i> Flexible Monthly</li>
+                        <li><i class="fas fa-check-circle" style="color: #84cc16;"></i> Reseller API</li>
+                    </ul>
+
+                    <a href="contact.html?package=b1g" class="btn btn-outline"
+                        style="width: 100%; border-color: #84cc16; color: #f1f5f9; padding: 10px; font-size: 0.9rem;"
+                        data-i18n="btn_select_panel">Select
+                        B1G</a>
+                </div>
+
+                <!-- Magnum Reseller Card -->
+                <div class="pricing-card" style="border-color: rgba(34, 211, 238, 0.3);">
+                    <div class="badge-premium"
+                        style="background: linear-gradient(135deg, #22d3ee, #0ea5e9); font-size: 0.7rem; padding: 4px 12px;"
+                        data-i18n="reseller_tier_best">
+                        Magnum Tier</div>
+                    <h3 style="margin-bottom: 2px;">Magnum</h3>
+                    <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 10px;">Pro start-up choice</p>
+
+                    <div
+                        style="background: rgba(34, 211, 238, 0.1); padding: 10px; border-radius: 10px; margin-bottom: 15px;">
+                        <span class="price-tag"
+                            style="background: linear-gradient(135deg, #22d3ee, #0ea5e9); -webkit-background-clip: text; background-clip: text; display: block; margin-bottom: 0; line-height: 1;">$200</span>
+                        <span
+                            style="display: block; font-weight: 700; color: #22d3ee; font-size: 1rem; margin-top: 5px;">$40
+                            <span data-i18n="label_price_credit">/ Credit</span></span>
+                    </div>
+
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check-circle" style="color: #22d3ee;"></i> 5 <span
+                                data-i18n="reseller_credits_inc">Credits Included</span></li>
+                        <li><i class="fas fa-check-circle" style="color: #22d3ee;"></i> 5 <span
+                                data-i18n="reseller_year">Year Complete</span></li>
+                        <li><i class="fas fa-star" style="color: var(--gold);"></i> <span
+                                data-i18n="reseller_trial">No-Limit Trial</span> (Till 1 Cr)</li>
+                        <li><i class="fas fa-check-circle" style="color: #22d3ee;"></i> Essential Panel</li>
+                        <li><i class="fas fa-check-circle" style="color: #22d3ee;"></i> 24/7 Support</li>
+                        <li><i class="fas fa-check-circle" style="color: #22d3ee;"></i> Multi-Device</li>
+                    </ul>
+
+                    <a href="contact.html?package=magnum" class="btn btn-outline"
+                        style="width: 100%; border-color: #22d3ee; color: #f1f5f9; padding: 10px; font-size: 0.9rem;"
+                        data-i18n="btn_select_panel">Select
+                        Magnum</a>
+                </div>
+
+                <!-- Extraott Reseller Card -->
+                <div class="pricing-card" style="border-color: rgba(245, 158, 11, 0.3);">
+                    <div class="badge-premium"
+                        style="background: linear-gradient(135deg, #f59e0b, #d97706); font-size: 0.7rem; padding: 4px 12px;">
+                        Extra Tier</div>
+                    <h3 style="margin-bottom: 2px;">Extraott</h3>
+                    <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 10px;">Extra value &
+                        reliability</p>
+
+                    <div
+                        style="background: rgba(245, 158, 11, 0.1); padding: 10px; border-radius: 10px; margin-bottom: 15px;">
+                        <span class="price-tag"
+                            style="background: linear-gradient(135deg, #f59e0b, #d97706); -webkit-background-clip: text; background-clip: text; display: block; margin-bottom: 0; line-height: 1;">$200</span>
+                        <span
+                            style="display: block; font-weight: 700; color: #f59e0b; font-size: 1rem; margin-top: 5px;">$40
+                            <span data-i18n="label_price_credit">/ Credit</span></span>
+                    </div>
+
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check-circle" style="color: #f59e0b;"></i> 5 <span
+                                data-i18n="reseller_credits_inc">Credits Included</span></li>
+                        <li><i class="fas fa-check-circle" style="color: #f59e0b;"></i> 5 <span
+                                data-i18n="reseller_year">Year Complete</span></li>
+                        <li><i class="fas fa-star" style="color: var(--gold);"></i> <span
+                                data-i18n="reseller_trial">No-Limit Trial</span> (Till 1 Cr)</li>
+                        <li><i class="fas fa-check-circle" style="color: #f59e0b;"></i> Extra Admin Feats</li>
+                        <li><i class="fas fa-check-circle" style="color: #f59e0b;"></i> Stable Server</li>
+                        <li><i class="fas fa-check-circle" style="color: #f59e0b;"></i> Universal Compat</li>
+                    </ul>
+
+                    <a href="contact.html?package=extraott" class="btn btn-outline"
+                        style="width: 100%; border-color: #f59e0b; color: #f1f5f9; padding: 10px; font-size: 0.9rem;"
+                        data-i18n="btn_select_panel">Select
+                        Extraott</a>
+                </div>
+
+                <!-- Crystal Reseller Card -->
+                <div class="pricing-card" style="border-color: rgba(99, 102, 241, 0.3);">
+                    <div class="badge-premium"
+                        style="background: linear-gradient(135deg, #6366f1, #4f46e5); font-size: 0.7rem; padding: 4px 12px;">
+                        Crystal Tier</div>
+                    <h3 style="margin-bottom: 2px;">Crystal</h3>
+                    <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 10px;">Premium clarity & speed
+                    </p>
+
+                    <div
+                        style="background: rgba(99, 102, 241, 0.1); padding: 10px; border-radius: 10px; margin-bottom: 15px;">
+                        <span class="price-tag"
+                            style="background: linear-gradient(135deg, #6366f1, #4f46e5); -webkit-background-clip: text; background-clip: text; display: block; margin-bottom: 0; line-height: 1;">$205</span>
+                        <span
+                            style="display: block; font-weight: 700; color: #6366f1; font-size: 1rem; margin-top: 5px;">$45
+                            <span data-i18n="label_price_credit">/ Credit</span></span>
+                    </div>
+
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check-circle" style="color: #6366f1;"></i> 5 <span
+                                data-i18n="reseller_credits_inc">Credits Included</span></li>
+                        <li><i class="fas fa-check-circle" style="color: #6366f1;"></i> 5 <span
+                                data-i18n="reseller_year">Year Complete</span></li>
+                        <li><i class="fas fa-star" style="color: var(--gold);"></i> <span
+                                data-i18n="reseller_trial">No-Limit Trial</span> (Till 1 Cr)</li>
+                        <li><i class="fas fa-check-circle" style="color: #6366f1;"></i> Crystal Panel</li>
+                        <li><i class="fas fa-check-circle" style="color: #6366f1;"></i> High-Speed Priority</li>
+                        <li><i class="fas fa-check-circle" style="color: #6366f1;"></i> Dedicated Support</li>
+                    </ul>
+
+                    <a href="contact.html?package=crystal" class="btn btn-outline"
+                        style="width: 100%; border-color: #6366f1; color: #f1f5f9; padding: 10px; font-size: 0.9rem;"
+                        data-i18n="btn_select_panel">Select
+                        Crystal</a>
+                </div>
+
+                <!-- 4K OTT Reseller Card -->
+                <div class="pricing-card">
+                    <div class="badge-premium" style="font-size: 0.7rem; padding: 4px 12px;"
+                        data-i18n="reseller_tier_popular">Most Popular</div>
+                    <h3 style="margin-bottom: 2px;">4K OTT</h3>
+                    <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 10px;">Pro grade streaming</p>
+
+                    <div
+                        style="background: rgba(14, 165, 233, 0.1); padding: 10px; border-radius: 10px; margin-bottom: 15px;">
+                        <span class="price-tag" style="display: block; margin-bottom: 0; line-height: 1;">$200</span>
+                        <span
+                            style="display: block; font-weight: 700; color: var(--primary); font-size: 1rem; margin-top: 5px;">$20
+                            <span data-i18n="label_price_credit">/ Credit</span></span>
+                    </div>
+
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check-circle"></i> 10 <span data-i18n="reseller_credits_inc">Credits
+                                Included</span></li>
+                        <li><i class="fas fa-check-circle"></i> 10 <span data-i18n="reseller_year">Year Complete</span>
+                        </li>
+                        <li><i class="fas fa-star" style="color: var(--gold);"></i> <span
+                                data-i18n="reseller_trial">No-Limit Trial</span> (Till 1 Cr)</li>
+                        <li><i class="fas fa-check-circle"></i> 4K/FHD Quality</li>
+                        <li><i class="fas fa-check-circle"></i> Advanced Panel</li>
+                        <li><i class="fas fa-check-circle"></i> White-Label Mgmt</li>
+                    </ul>
+
+                    <a href="contact.html?package=4kott" class="btn btn-primary"
+                        style="width: 100%; padding: 10px; font-size: 0.9rem;" data-i18n="btn_select_panel">Select 4K
+                        Panel</a>
+                </div>
+
+                <!-- 8K Reseller Card -->
+                <div class="pricing-card" style="border-color: rgba(168, 85, 247, 0.3);">
+                    <div class="badge-premium"
+                        style="background: var(--gradient-secondary); font-size: 0.7rem; padding: 4px 12px;"
+                        data-i18n="reseller_tier_ultimate">Ultra
+                        Premium</div>
+                    <h3 style="margin-bottom: 2px;">8K Reseller</h3>
+                    <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 10px;">The ultimate tier</p>
+
+                    <div
+                        style="background: rgba(168, 85, 247, 0.1); padding: 10px; border-radius: 10px; margin-bottom: 15px;">
+                        <span class="price-tag"
+                            style="background: var(--gradient-secondary); -webkit-background-clip: text; background-clip: text; display: block; margin-bottom: 0; line-height: 1;">$450</span>
+                        <span
+                            style="display: block; font-weight: 700; color: var(--secondary); font-size: 1rem; margin-top: 5px;">$45
+                            <span data-i18n="label_price_credit">/ Credit</span></span>
+                    </div>
+
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i> 10 <span
+                                data-i18n="reseller_credits_inc">Credits Included</span>
+                        </li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i> 10 <span
+                                data-i18n="reseller_year">Year Complete</span></li>
+                        <li><i class="fas fa-star" style="color: var(--gold);"></i> <span
+                                data-i18n="reseller_trial">No-Limit Trial</span> (Till 1 Cr)</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i> 8K/4K Scaling</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i> Priority Access</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i> Private API</li>
+                    </ul>
+
+                    <a href="contact.html?package=8k" class="btn btn-primary btn-pulse"
+                        style="background: var(--gradient-secondary); width: 100%; padding: 10px; font-size: 0.9rem;"
+                        data-i18n="btn_select_panel">Select
+                        8K Panel</a>
+                </div>
+
+            </div>
+
+            <p style="text-align: center; margin-top: 30px; font-size: 0.85rem; color: var(--text-muted);">
+                <i class="fas fa-info-circle"></i> Note: Minimum credits to make a reseller panel is 60 for B1G, 10 for
+                4K/8K, and 5 for others.
+            </p>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-padding"
+        style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); text-align: center;">
+        <div class="container">
+            <h2 style="margin-bottom: 20px; font-size: 2.5rem;">Ready to Grow Your Business?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9;">Join hundreds of successful resellers
+                worldwide.</p>
+            <a href="contact.html" class="btn"
+                style="background: white; color: var(--primary); padding: 15px 40px; font-size: 1.1rem;">Apply Today</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo">Dizco<span class="text-gradient">Tv</span></a>
+                    <p style="color: var(--text-muted); margin-top: 20px;">Enterprise digital solutions trusted by
+                        Fortune 500 companies worldwide.</p>
+                    <div style="margin-top: 20px; display: flex; gap: 10px;">
+                        <i class="fas fa-shield-alt" style="color: var(--primary);"></i>
+                        <i class="fas fa-award" style="color: var(--secondary);"></i>
+                        <i class="fas fa-certificate" style="color: var(--accent);"></i>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="app-development.html">App Development</a></li>
+                        <li><a href="rebrand.html">Rebranding</a></li>
+                        <li><a href="vpn.html">VPN Services</a></li>
+                        <li><a href="reseller-panel.html">Partner Program</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://t.me/+mQYF7ZY-6wM2Yjk0" target="_blank"><i class="fab fa-telegram"></i>
+                                Telegram</a>
+                        </li>
+                        <li><a href="https://wa.me/6281216833353" target="_blank"><i class="fab fa-whatsapp"></i>
+                                WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">&copy; 2025 DizcoTv. All rights reserved.</div>
+        </div>
+    </footer>
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

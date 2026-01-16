@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPTV Subscription Plans | DizcoTv</title>
+    <meta name="description"
+        content="Premium IPTV streaming with 10,000+ live channels, 40,000+ VOD content. Choose your perfect plan with 99.9% uptime and 4K/FHD quality.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .pricing-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 1200px) {
+            .pricing-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .pricing-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pricing-card {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.5) 100%);
+            backdrop-filter: blur(20px);
+            padding: 35px 30px;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .pricing-card:hover::before {
+            opacity: 1;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(168, 85, 247, 0.1);
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--secondary);
+            transform: scale(1.03);
+        }
+
+        .pricing-card.featured:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .price-tag {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .plan-features li {
+            padding: 12px 0;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-features li i {
+            color: var(--emerald);
+            font-size: 0.9rem;
+        }
+
+        .section-title {
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.4rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Dizco<span class="text-gradient">Tv</span></a>
+            <div class="mobile-toggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Service</a></li>
+                <li><a href="vpn.html" class="nav-link">VPN App</a></li>
+                <li><a href="rebrand.html" class="nav-link">App Rebrand</a></li>
+                <li><a href="app-development.html" class="nav-link">App Development</a></li>
+                <li><a href="reseller-panel.html" class="nav-link">Reseller Panel</a></li>
+                <li><a href="subscription.html" class="nav-link active">Subscription</a></li>
+                <li class="theme-toggle">
+                    <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-sun" id="themeIcon"></i>
+                    </button>
+                </li>
+                <li class="lang-selector">
+                    <button class="lang-btn" id="langBtn">
+                        <i class="fas fa-globe"></i>
+                        <span>English</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i>
+                    </button>
+                    <div class="lang-dropdown" id="langDropdown">
+                        <div class="lang-option" data-lang="en">English</div>
+                        <div class="lang-option" data-lang="es">Spanish</div>
+                        <div class="lang-option" data-lang="fr">French</div>
+                        <div class="lang-option" data-lang="it">Italian</div>
+                        <div class="lang-option" data-lang="pt">Portuguese</div>
+                        <div class="lang-option" data-lang="ar">Arabic</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+
+
+    <!-- Features Banner -->
+    <section class="subpage-top"
+        style="background: var(--bg-card); padding: 50px 0; border-top: 1px solid rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.03);">
+        <div class="container">
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 35px; text-align: center;">
+                <div class="animate-on-scroll">
+                    <div
+                        style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; box-shadow: 0 10px 30px rgba(14, 165, 233, 0.3);">
+                        <i class="fas fa-tv" style="font-size: 1.8rem; color: white;"></i>
+                    </div>
+                    <h4 style="margin-bottom: 8px;">Premium Quality</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">FHD/4K/8K Streaming</p>
+                </div>
+                <div class="animate-on-scroll">
+                    <div
+                        style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--secondary), var(--rose)); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; box-shadow: 0 10px 30px rgba(168, 85, 247, 0.3);">
+                        <i class="fas fa-headset" style="font-size: 1.8rem; color: white;"></i>
+                    </div>
+                    <h4 style="margin-bottom: 8px;">24/7 Support</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Before & After Purchase</p>
+                </div>
+                <div class="animate-on-scroll">
+                    <div
+                        style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--accent), var(--emerald)); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; box-shadow: 0 10px 30px rgba(34, 211, 238, 0.3);">
+                        <i class="fas fa-mobile-alt" style="font-size: 1.8rem; color: white;"></i>
+                    </div>
+                    <h4 style="margin-bottom: 8px;">All Devices</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Compatible Everywhere</p>
+                </div>
+                <div class="animate-on-scroll">
+                    <div
+                        style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--emerald), var(--primary)); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; box-shadow: 0 10px 30px rgba(52, 211, 153, 0.3);">
+                        <i class="fas fa-bolt" style="font-size: 1.8rem; color: white;"></i>
+                    </div>
+                    <h4 style="margin-bottom: 8px;">Zero Buffering</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">99.9% Uptime</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Plans -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: 70px; font-size: 2.5rem;">Choose Your <span
+                    class="text-gradient">Perfect Plan</span></h2>
+
+            <!-- 1 Connection Plans -->
+            <h3 class="section-title" style="border-color: var(--primary);">
+                <i class="fas fa-user" style="color: var(--primary);"></i> 1 Connection Plans
+            </h3>
+            <div class="pricing-row">
+                <!-- 1 Month -->
+                <div class="pricing-card animate-on-scroll">
+                    <h4 style="font-size: 1.3rem; margin-bottom: 12px; color: var(--text-muted);">1 Month</h4>
+                    <span class="price-tag">$20</span>
+                    <ul class="plan-features" style="list-style: none; padding: 0; margin-bottom: 30px;">
+                        <li><i class="fas fa-check-circle"></i>+10,000 Live Channels</li>
+                        <li><i class="fas fa-check-circle"></i>+40,000 VOD & Shows</li>
+                        <li><i class="fas fa-check-circle"></i>Without Freezing</li>
+                        <li><i class="fas fa-check-circle"></i>99.9% Uptime</li>
+                        <li><i class="fas fa-check-circle"></i>4K/FHD/HD Quality</li>
+                        <li><i class="fas fa-check-circle"></i>24/7 Support</li>
+                    </ul>
+                    <a href="https://t.me/+mQYF7ZY-6wM2Yjk0" target="_blank" class="btn btn-primary"
+                        style="width: 100%;">Subscribe
+                        Now</a>
+                </div>
+
+                <!-- 3 Months -->
+                <div class="pricing-card animate-on-scroll">
+                    <h4 style="font-size: 1.3rem; margin-bottom: 12px; color: var(--text-muted);">3 Months</h4>
+                    <span class="price-tag">$40</span>
+                    <ul class="plan-features" style="list-style: none; padding: 0; margin-bottom: 30px;">
+                        <li><i class="fas fa-check-circle"></i>+10,000 Live Channels</li>
+                        <li><i class="fas fa-check-circle"></i>+40,000 VOD & Shows</li>
+                        <li><i class="fas fa-check-circle"></i>Without Freezing</li>
+                        <li><i class="fas fa-check-circle"></i>99.9% Uptime</li>
+                        <li><i class="fas fa-check-circle"></i>4K/FHD/HD Quality</li>
+                        <li><i class="fas fa-check-circle"></i>24/7 Support</li>
+                    </ul>
+                    <a href="https://t.me/+mQYF7ZY-6wM2Yjk0" target="_blank" class="btn btn-primary"
+                        style="width: 100%;">Subscribe
+                        Now</a>
+                </div>
+
+                <!-- 6 Months - Popular -->
+                <div class="pricing-card featured animate-on-scroll">
+                    <div
+                        style="position: absolute; top: -1px; right: 20px; background: var(--gradient-primary); padding: 8px 18px; border-radius: 0 0 var(--radius-sm) var(--radius-sm); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;">
+                        POPULAR</div>
+                    <h4 style="font-size: 1.3rem; margin-bottom: 12px; color: var(--text-muted);">6 Months</h4>
+                    <span class="price-tag">$75</span>
+                    <ul class="plan-features" style="list-style: none; padding: 0; margin-bottom: 30px;">
+                        <li><i class="fas fa-check-circle"></i>+10,000 Live Channels</li>
+                        <li><i class="fas fa-check-circle"></i>+40,000 VOD & Shows</li>
+                        <li><i class="fas fa-check-circle"></i>Without Freezing</li>
+                        <li><i class="fas fa-check-circle"></i>99.9% Uptime</li>
+                        <li><i class="fas fa-check-circle"></i>4K/FHD/HD Quality</li>
+                        <li><i class="fas fa-check-circle"></i>24/7 Support</li>
+                    </ul>
+                    <a href="https://t.me/+mQYF7ZY-6wM2Yjk0" target="_blank" class="btn btn-primary btn-pulse"
+                        style="width: 100%;">Subscribe Now</a>
+                </div>
+
+                <!-- 12 Months -->
+                <div class="pricing-card animate-on-scroll">
+                    <div
+                        style="background: linear-gradient(135deg, var(--emerald), var(--primary)); padding: 6px 14px; border-radius: var(--radius-sm); display: inline-block; margin-bottom: 15px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;">
+                        BEST VALUE</div>
+                    <h4 style="font-size: 1.3rem; margin-bottom: 12px; color: var(--text-muted);">12 Months</h4>
+                    <span class="price-tag">$125</span>
+                    <ul class="plan-features" style="list-style: none; padding: 0; margin-bottom: 30px;">
+                        <li><i class="fas fa-check-circle"></i>+10,000 Live Channels</li>
+                        <li><i class="fas fa-check-circle"></i>+40,000 VOD & Shows</li>
+                        <li><i class="fas fa-check-circle"></i>Without Freezing</li>
+                        <li><i class="fas fa-check-circle"></i>99.9% Uptime</li>
+                        <li><i class="fas fa-check-circle"></i>4K/FHD/HD Quality</li>
+                        <li><i class="fas fa-check-circle"></i>24/7 Support</li>
+                    </ul>
+                    <a href="https://t.me/+mQYF7ZY-6wM2Yjk0" target="_blank" class="btn btn-primary"
+                        style="width: 100%;">Subscribe
+                        Now</a>
+                </div>
+            </div>
+
+            <!-- 2 Connections Plans -->
+            <h3 class="section-title" style="border-color: var(--secondary);">
+                <i class="fas fa-users" style="color: var(--secondary);"></i> 2 Connections Plans
+            </h3>
+            <div class="pricing-row">
+                <div class="pricing-card animate-on-scroll">
+                    <h4 style="font-size: 1.3rem; margin-bottom: 12px; color: var(--text-muted);">1 Month</h4>
+                    <span class="price-tag"
+                        style="background: linear-gradient(135deg, var(--secondary), var(--rose)); -webkit-background-clip: text; background-clip: text;">$35</span>
+                    <ul class="plan-features" style="list-style: none; padding: 0; margin-bottom: 30px;">
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i>2 Connections</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i>+10,000 Live Channels
+                        </li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i>+40,000 VOD & Shows</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i>All Premium Features
+                        </li>
+                    </ul>
+                    <a href="https://t.me/+mQYF7ZY-6wM2Yjk0" target="_blank" class="btn btn-outline"
+                        style="width: 100%;">Subscribe
+                        Now</a>
+                </div>
+
+                <div class="pricing-card animate-on-scroll">
+                    <h4 style="font-size: 1.3rem; margin-bottom: 12px; color: var(--text-muted);">3 Months</h4>
+                    <span class="price-tag"
+                        style="background: linear-gradient(135deg, var(--secondary), var(--rose)); -webkit-background-clip: text; background-clip: text;">$55</span>
+                    <ul class="plan-features" style="list-style: none; padding: 0; margin-bottom: 30px;">
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i>2 Connections</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i>+10,000 Live Channels
+                        </li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i>+40,000 VOD & Shows</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i>All Premium Features
+                        </li>
+                    </ul>
+                    <a href="https://t.me/+mQYF7ZY-6wM2Yjk0" target="_blank" class="btn btn-outline"
+                        style="width: 100%;">Subscribe
+                        Now</a>
+                </div>
+
+                <div class="pricing-card animate-on-scroll">
+                    <h4 style="font-size: 1.3rem; margin-bottom: 12px; color: var(--text-muted);">6 Months</h4>
+                    <span class="price-tag"
+                        style="background: linear-gradient(135deg, var(--secondary), var(--rose)); -webkit-background-clip: text; background-clip: text;">$90</span>
+                    <ul class="plan-features" style="list-style: none; padding: 0; margin-bottom: 30px;">
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i>2 Connections</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i>+10,000 Live Channels
+                        </li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i>+40,000 VOD & Shows</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i>All Premium Features
+                        </li>
+                    </ul>
+                    <a href="https://t.me/+mQYF7ZY-6wM2Yjk0" target="_blank" class="btn btn-outline"
+                        style="width: 100%;">Subscribe
+                        Now</a>
+                </div>
+
+                <div class="pricing-card animate-on-scroll">
+                    <h4 style="font-size: 1.3rem; margin-bottom: 12px; color: var(--text-muted);">12 Months</h4>
+                    <span class="price-tag"
+                        style="background: linear-gradient(135deg, var(--secondary), var(--rose)); -webkit-background-clip: text; background-clip: text;">$140</span>
+                    <ul class="plan-features" style="list-style: none; padding: 0; margin-bottom: 30px;">
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i>2 Connections</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i>+10,000 Live Channels
+                        </li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i>+40,000 VOD & Shows</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary);"></i>All Premium Features
+                        </li>
+                    </ul>
+                    <a href="https://t.me/+mQYF7ZY-6wM2Yjk0" target="_blank" class="btn btn-outline"
+                        style="width: 100%;">Subscribe
+                        Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Section -->
+    <section class="section-padding" style="background: var(--bg-card);">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: 60px; font-size: 2.2rem;">The Best IPTV Experience <span
+                    class="text-gradient">Starts Here</span></h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 35px;">
+                <div class="animate-on-scroll" style="text-align: center; padding: 30px;">
+                    <div
+                        style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 15px 40px rgba(14, 165, 233, 0.3);">
+                        <i class="fas fa-server" style="font-size: 2rem; color: white;"></i>
+                    </div>
+                    <h3 style="margin-bottom: 12px; font-size: 1.2rem;">TOP TIER SERVERS</h3>
+                    <p style="color: var(--text-muted); line-height: 1.7;">Robust servers for the greatest TV experience
+                        on the planet</p>
+                </div>
+
+                <div class="animate-on-scroll" style="text-align: center; padding: 30px;">
+                    <div
+                        style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--secondary), var(--rose)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 15px 40px rgba(168, 85, 247, 0.3);">
+                        <i class="fas fa-play-circle" style="font-size: 2rem; color: white;"></i>
+                    </div>
+                    <h3 style="margin-bottom: 12px; font-size: 1.2rem;">ON-DEMAND & LIVE</h3>
+                    <p style="color: var(--text-muted); line-height: 1.7;">On demand services and super fast connections
+                    </p>
+                </div>
+
+                <div class="animate-on-scroll" style="text-align: center; padding: 30px;">
+                    <div
+                        style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--accent), var(--emerald)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 15px 40px rgba(34, 211, 238, 0.3);">
+                        <i class="fas fa-cog" style="font-size: 2rem; color: white;"></i>
+                    </div>
+                    <h3 style="margin-bottom: 12px; font-size: 1.2rem;">EASY SETUP</h3>
+                    <p style="color: var(--text-muted); line-height: 1.7;">DIY installations - we make the install
+                        simple</p>
+                </div>
+
+                <div class="animate-on-scroll" style="text-align: center; padding: 30px;">
+                    <div
+                        style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--emerald), var(--primary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 15px 40px rgba(52, 211, 153, 0.3);">
+                        <i class="fas fa-headset" style="font-size: 2rem; color: white;"></i>
+                    </div>
+                    <h3 style="margin-bottom: 12px; font-size: 1.2rem;">24/7 SUPPORT</h3>
+                    <p style="color: var(--text-muted); line-height: 1.7;">24/7 support with knowledgeable and courteous
+                        techs</p>
+                </div>
+
+                <div class="animate-on-scroll" style="text-align: center; padding: 30px;">
+                    <div
+                        style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 15px 40px rgba(14, 165, 233, 0.3);">
+                        <i class="fas fa-shield-alt" style="font-size: 2rem; color: white;"></i>
+                    </div>
+                    <h3 style="margin-bottom: 12px; font-size: 1.2rem;">SAFE & SECURE</h3>
+                    <p style="color: var(--text-muted); line-height: 1.7;">We offer VPNs to ensure your safe and private
+                        streaming experience</p>
+                </div>
+
+                <div class="animate-on-scroll" style="text-align: center; padding: 30px;">
+                    <div
+                        style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--secondary), var(--primary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 15px 40px rgba(168, 85, 247, 0.3);">
+                        <i class="fas fa-dollar-sign" style="font-size: 2rem; color: white;"></i>
+                    </div>
+                    <h3 style="margin-bottom: 12px; font-size: 1.2rem;">UNBELIEVABLE SAVINGS</h3>
+                    <p style="color: var(--text-muted); line-height: 1.7;">Our customers boast thousands of dollars in
+                        annual savings</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section
+        style="padding: 100px 0; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--rose) 100%); text-align: center; position: relative; overflow: hidden;">
+        <div
+            style="position: absolute; top: -100px; left: -100px; width: 400px; height: 400px; background: rgba(255,255,255,0.1); border-radius: 50%; filter: blur(80px);">
+        </div>
+        <div
+            style="position: absolute; bottom: -100px; right: -100px; width: 300px; height: 300px; background: rgba(255,255,255,0.1); border-radius: 50%; filter: blur(60px);">
+        </div>
+        <div class="container" style="position: relative; z-index: 1;">
+            <h2 style="font-size: 2.8rem; margin-bottom: 20px; color: white;">Start Streaming Today</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 40px; opacity: 0.95; color: white;">Access IPTV from any device
+                you enjoy using</p>
+            <a href="https://t.me/+mQYF7ZY-6wM2Yjk0" target="_blank" class="btn"
+                style="background: white; color: var(--secondary); padding: 18px 50px; font-size: 1.1rem; font-weight: 700;">Get
+                Started Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo">Dizco<span class="text-gradient">Tv</span></a>
+                    <p style="color: var(--text-muted); margin-top: 20px; line-height: 1.8;">Enterprise digital
+                        solutions trusted by Fortune 500 companies worldwide.</p>
+                    <div style="margin-top: 25px; display: flex; gap: 12px;">
+                        <div
+                            style="width: 40px; height: 40px; background: rgba(14, 165, 233, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-shield-alt" style="color: var(--primary);"></i>
+                        </div>
+                        <div
+                            style="width: 40px; height: 40px; background: rgba(168, 85, 247, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-award" style="color: var(--secondary);"></i>
+                        </div>
+                        <div
+                            style="width: 40px; height: 40px; background: rgba(34, 211, 238, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-certificate" style="color: var(--accent);"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="app-development.html">App Development</a></li>
+                        <li><a href="rebrand.html">Rebranding</a></li>
+                        <li><a href="vpn.html">VPN Services</a></li>
+                        <li><a href="reseller-panel.html">Partner Program</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://t.me/+mQYF7ZY-6wM2Yjk0" target="_blank"><i class="fab fa-telegram"></i>
+                                Telegram</a>
+                        </li>
+                        <li><a href="https://wa.me/6281216833353" target="_blank"><i class="fab fa-whatsapp"></i>
+                                WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">&copy; 2025 DizcoTv. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
